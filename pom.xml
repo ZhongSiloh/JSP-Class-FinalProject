@@ -7,14 +7,56 @@
   <version>1.0-SNAPSHOT</version>
   <name>JSP-project01 Maven Webapp</name>
   <url>http://maven.apache.org</url>
+
   <dependencies>
+    <!-- 测试 -->
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
-      <version>3.8.1</version>
+      <version>4.13.2</version>
       <scope>test</scope>
     </dependency>
+
+    <!-- Servlet API：容器提供，用 provided（只保留一个；3.1.0 比 2.5 新，且与 JSP 2.3 搭配） -->
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>javax.servlet-api</artifactId>
+      <version>3.1.0</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- 若你的容器确实是 Tomcat 6 / Servlet 2.5 老环境，改成下面这条（并去掉上面那条）：
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>servlet-api</artifactId>
+      <version>2.5</version>
+      <scope>provided</scope>
+    </dependency>
+    -->
+
+    <!-- JSP API：容器提供，用 provided（只保留一个） -->
+    <dependency>
+      <groupId>javax.servlet.jsp</groupId>
+      <artifactId>javax.servlet.jsp-api</artifactId>
+      <version>2.3.3</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- MySQL 驱动：保留新版坐标（8.x 推荐） -->
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <version>8.0.33</version>
+    </dependency>
+
+    <!-- 若数据库仍是 MySQL 5.7 且不想改驱动类，改成下面这条（并去掉上面那条）：
+    <dependency>
+      <groupId>mysql</groupId>
+      <artifactId>mysql-connector-java</artifactId>
+      <version>5.1.47</version>
+    </dependency>
+    -->
   </dependencies>
+
   <build>
     <finalName>JSP-project01</finalName>
   </build>
