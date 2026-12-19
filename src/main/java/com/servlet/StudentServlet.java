@@ -9,7 +9,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.List;
 
 @WebServlet("/students")
 public class StudentServlet extends HttpServlet {
@@ -21,43 +20,34 @@ public class StudentServlet extends HttpServlet {
 
         // 1. 请求信息
         String action = request.getParameter("action");
-        String search = request.getParameter("search");
-        String id = request.getParameter("id");
-        String studentId = request.getParameter("studentId");
-        String name = request.getParameter("name");
-        String gender = request.getParameter("gender");
-        Student student = new Student();
-        student.setId(id);
-        student.setStudentId(studentId);
-        student.setName(name);
-        student.setGender(gender);
-
-        // 2. 处理请求
         StudentDao studentdao = new StudentDao();
-        List<Student> students = null;
-        int i = 0;
         try {
+            // 2. 查询并显示页面
             if (action == null) {
-                students = studentdao.selectStudents(search);
-            } else if (action.equals("add")) {
+                request.setAttribute("students", studentdao.selectStudents(request.getParameter("search")));
+                request.getRequestDispatcher("/studentInfo.jsp").forward(request, response);
+                return;
+            }
+
+            // 3. 新增、修改或删除
+            Student student = new Student(request.getParameter("id"), request.getParameter("name"),
+                    request.getParameter("gender"), request.getParameter("studentId"));
+            int i = 0;
+            if (action.equals("add")) {
                 i = studentdao.addStudent(student);
             } else if (action.equals("update")) {
                 i = studentdao.updateStudent(student);
             } else if (action.equals("delete")) {
-                i = studentdao.deleteStudent(id);
+                i = studentdao.deleteStudent(student.getId());
+            }
+
+            if (i > 0) {
+                response.sendRedirect(request.getContextPath() + "/studentInfo.jsp");
+            } else {
+                response.getWriter().print("操作失败，学生记录可能不存在，请返回重试。");
             }
         } catch (ClassNotFoundException | SQLException e) {
             throw new ServletException("学生信息操作失败，请检查数据库及学号是否重复。", e);
-        }
-
-        // 3. 响应
-        if (action == null) {
-            request.setAttribute("students", students);
-            request.getRequestDispatcher("/studentInfo.jsp").forward(request, response);
-        } else if (i > 0) {
-            response.sendRedirect(request.getContextPath() + "/studentInfo.jsp");
-        } else {
-            response.getWriter().print("操作失败，学生记录可能不存在，请返回重试。");
         }
     }
 }
