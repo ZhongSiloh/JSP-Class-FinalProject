@@ -14,12 +14,22 @@
 <head>
     <meta charset="UTF-8">
     <title>学生信息</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            border: 1px solid #333;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 4px 8px;
+        }
+    </style>
 </head>
 <body>
 
 <h2>学生信息</h2>
 
-<!-- 新增学生 -->
+<!-- 新增-->
 <form action="students" method="post">
     <input type="hidden" name="action" value="add">
     <input name="studentId" placeholder="学号" required>
@@ -38,7 +48,10 @@
 <!-- 学生列表 -->
 <table border="1">
     <tr>
-        <th>学号</th><th>姓名</th><th>性别</th><th>操作</th>
+        <th>学号</th>
+        <th>姓名</th>
+        <th>性别</th>
+        <th>操作</th>
     </tr>
 
     <% if (students.isEmpty()) { %>
