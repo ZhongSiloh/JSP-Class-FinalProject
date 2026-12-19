@@ -17,44 +17,28 @@
       <scope>test</scope>
     </dependency>
 
-    <!-- Servlet API：容器提供，用 provided（只保留一个；3.1.0 比 2.5 新，且与 JSP 2.3 搭配） -->
+    <!-- Servlet API：Tomcat 10.1 容器提供 -->
     <dependency>
-      <groupId>javax.servlet</groupId>
-      <artifactId>javax.servlet-api</artifactId>
-      <version>3.1.0</version>
-      <scope>provided</scope>
-    </dependency>
-    <!-- 若你的容器确实是 Tomcat 6 / Servlet 2.5 老环境，改成下面这条（并去掉上面那条）：
-    <dependency>
-      <groupId>javax.servlet</groupId>
-      <artifactId>servlet-api</artifactId>
-      <version>2.5</version>
-      <scope>provided</scope>
-    </dependency>
-    -->
-
-    <!-- JSP API：容器提供，用 provided（只保留一个） -->
-    <dependency>
-      <groupId>javax.servlet.jsp</groupId>
-      <artifactId>javax.servlet.jsp-api</artifactId>
-      <version>2.3.3</version>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.0.0</version>
       <scope>provided</scope>
     </dependency>
 
-    <!-- MySQL 驱动：保留新版坐标（8.x 推荐） -->
+    <!-- JSP API：Tomcat 10.1 容器提供 -->
+    <dependency>
+      <groupId>jakarta.servlet.jsp</groupId>
+      <artifactId>jakarta.servlet.jsp-api</artifactId>
+      <version>3.1.1</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- MySQL Connector/J -->
     <dependency>
       <groupId>com.mysql</groupId>
       <artifactId>mysql-connector-j</artifactId>
-      <version>8.0.33</version>
+      <version>8.4.0</version>
     </dependency>
-
-    <!-- 若数据库仍是 MySQL 5.7 且不想改驱动类，改成下面这条（并去掉上面那条）：
-    <dependency>
-      <groupId>mysql</groupId>
-      <artifactId>mysql-connector-java</artifactId>
-      <version>5.1.47</version>
-    </dependency>
-    -->
   </dependencies>
 
   <build>

@@ -1,8 +1,7 @@
 package com.bean;
 
-
 public class User {
-    private int id;
+    private String id;
     private String name;
     private String nicename;
     private String password;
@@ -10,11 +9,18 @@ public class User {
     public User() {
     }
 
-    public int getId() {
+    public User(String id, String name, String nicename, String password) {
+        this.id = id;
+        this.name = name;
+        this.nicename = nicename;
+        this.password = password;
+    }
+
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 

@@ -1,14 +1,11 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<!DOCTYPE html>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
-<meta charset="utf-8">
-<title>My App</title>
+    <title>Title</title>
 </head>
 <body>
-<a href="login/login.jsp">登录</a>
-
+<h1>首页</h1>
+<a href="login.jsp">登录</a>
+<a href="register.jsp">注册</a>
 </body>
 </html>
-
