@@ -92,7 +92,7 @@ public class UserDao {
             User user = new User();
             user.setId(rs.getString("id"));
             user.setName(rs.getString("name"));
-            user.setNicename(rs.getString("nice"));
+            user.setNicename(rs.getString("nicename"));
             user.setPassword(rs.getString("password"));
             users.add(user);
         }

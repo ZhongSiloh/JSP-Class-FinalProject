@@ -19,7 +19,6 @@ public class RegisterUser extends HttpServlet {
 
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
-        PrintWriter out = response.getWriter();
 
         String uname = request.getParameter("uname");
         String upwd = request.getParameter("upwd");
@@ -38,9 +37,9 @@ public class RegisterUser extends HttpServlet {
         }
 
         if (i > 0) {
-            out.print("register success! ");
+            response.sendRedirect(request.getContextPath() + "/studentInfo.jsp");
         } else {
-            out.print("register false! ");
+            response.getWriter().print("注册失败，用户名可能已存在，请返回重试。");
         }
     }
 }

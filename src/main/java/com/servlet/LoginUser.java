@@ -20,7 +20,6 @@ public class LoginUser extends HttpServlet {
                            HttpServletResponse response) throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
-        PrintWriter out = response.getWriter();
 
         //1.请求信息
         String uname = request.getParameter("uname");
@@ -40,9 +39,9 @@ public class LoginUser extends HttpServlet {
 
         //3.响应
         if (i > 0) {
-            out.print("login success! ");
+            response.sendRedirect(request.getContextPath() + "/studentInfo.jsp");
         } else {
-            out.print("login false! ");
+            response.getWriter().print("登录失败，请返回重新登录。");
         }
     }
 }
