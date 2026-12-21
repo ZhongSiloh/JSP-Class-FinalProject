@@ -20,23 +20,23 @@
             <h1 class="auth-title" id="auth-title">用户登录</h1>
             <form class="layui-form auth-form" action="${pageContext.request.contextPath}/login" method="post">
                 <div class="field">
-                    <label class="field-label" for="uname">用户名</label>
+                    <label class="field-label" for="username">用户名</label>
                     <div class="input-wrap">
                         <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="8" r="4"></circle>
                             <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
                         </svg>
-                        <input class="layui-input" id="uname" name="uname" type="text" autocomplete="username" required>
+                        <input class="layui-input" id="username" name="username" type="text" autocomplete="username" required>
                     </div>
                 </div>
                 <div class="field">
-                    <label class="field-label" for="upwd">密码</label>
+                    <label class="field-label" for="password">密码</label>
                     <div class="input-wrap">
                         <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="4" y="10" width="16" height="11" rx="2"></rect>
                             <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
                         </svg>
-                        <input class="layui-input" id="upwd" name="upwd" type="password" autocomplete="current-password" required>
+                        <input class="layui-input" id="password" name="password" type="password" autocomplete="current-password" required>
                         <button class="visibility" type="button" aria-label="显示密码" aria-pressed="false">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
@@ -58,8 +58,8 @@
 <script src="${pageContext.request.contextPath}/resources/layui/layui.js"></script>
 <script>
     layui.use(['form'], function () {
-        var username = document.getElementById('uname');
-        var password = document.getElementById('upwd');
+        var username = document.getElementById('username');
+        var password = document.getElementById('password');
         var loginButton = document.getElementById('login-button');
         var visibility = document.querySelector('.visibility');
         function updateButton() {

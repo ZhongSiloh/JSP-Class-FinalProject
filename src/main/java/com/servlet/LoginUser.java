@@ -1,6 +1,6 @@
 package com.servlet;
 
-import com.bean.User;
+import com.bean.Reader;
 import com.bean.UserDao;
 
 import jakarta.servlet.ServletException;
@@ -9,7 +9,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.sql.SQLException;
 
 @WebServlet("/login")
@@ -22,24 +21,20 @@ public class LoginUser extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
 
         //1.请求信息
-        String uname = request.getParameter("uname");
-        String upwd = request.getParameter("upwd");
-        User user = new User();
-        user.setName(uname);
-        user.setPassword(upwd);
+        Reader reader = new Reader();
+        reader.setUsername(request.getParameter("username"));
+        reader.setPassword(request.getParameter("password"));
 
-        //2.处理请求
-        UserDao userdao = new UserDao();
+        UserDao userDao = new UserDao();
         int i = 0;
         try {
-            i = userdao.login(user);
+            i = userDao.login(reader);
         } catch (ClassNotFoundException | SQLException e) {
-            throw new RuntimeException(e);
+            throw new ServletException("读者登录失败，请检查数据库连接。", e);
         }
 
-        //3.响应
         if (i > 0) {
-            response.sendRedirect(request.getContextPath() + "/studentInfo.jsp");
+            response.sendRedirect(request.getContextPath() + "/home.jsp");
         } else {
             response.getWriter().print("登录失败，请返回重新登录。");
         }

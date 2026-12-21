@@ -1,101 +1,101 @@
 package com.bean;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
 public class UserDao {
-    public static Connection conn=null;
-    public static PreparedStatement pstmt=null;
-    public static ResultSet rs=null;
-
-    public int login(User user) throws ClassNotFoundException, SQLException {
-        conn = ConnDB.getConnection();
-
-        String sql="select * from suser where name=? and password=?";
-        pstmt = conn.prepareStatement(sql);
-        pstmt.setString(1, user.getName());
-        pstmt.setString(2, user.getPassword());
-
-        rs = pstmt.executeQuery();
-        int i=0;
-        i=rs.next()?1:0;
-        return i;
+    public int login(Reader reader) throws ClassNotFoundException, SQLException {
+        String sql = "select 1 from readers where username=? and password=?";
+        try (Connection connection = ConnDB.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, reader.getUsername());
+            statement.setString(2, reader.getPassword());
+            try (ResultSet result = statement.executeQuery()) {
+                return result.next() ? 1 : 0;
+            }
+        }
     }
 
-    public int register(User user) throws ClassNotFoundException, SQLException {
-        conn = ConnDB.getConnection();
-
-        // 验证
-        String checksql = "select * from suser where name=?";
-        try (Connection connection = conn;
-             PreparedStatement check = connection.prepareStatement(checksql)) {
-            check.setString(1, user.getName());
+    public int register(Reader reader) throws ClassNotFoundException, SQLException {
+        String checkSql = "select 1 from readers where username=?";
+        try (Connection connection = ConnDB.getConnection();
+             PreparedStatement check = connection.prepareStatement(checkSql)) {
+            check.setString(1, reader.getUsername());
             try (ResultSet existing = check.executeQuery()) {
                 if (existing.next()) {
                     return 0;
                 }
             }
 
-            String sql = "insert into suser (name, nicename, password) values (?, ?, ?)";
-            try (PreparedStatement insert = connection.prepareStatement(sql)) {
-                insert.setString(1, user.getName());
-                insert.setString(2, user.getNicename());
-                insert.setString(3, user.getPassword());
+            String insertSql = "insert into readers (username, password, nickname, real_name, phone, email) "
+                    + "values (?, ?, ?, ?, ?, ?)";
+            try (PreparedStatement insert = connection.prepareStatement(insertSql)) {
+                bindReader(insert, reader);
                 return insert.executeUpdate() > 0 ? 1 : 0;
             }
         }
     }
 
-    public int addUser(User user) throws ClassNotFoundException, SQLException {
-        String sql = "insert into suser (name, nicename, password) values (?, ?, ?)";
-        try (Connection connection = ConnDB.getConnection();
-             PreparedStatement insert = connection.prepareStatement(sql)) {
-            insert.setString(1, user.getName());
-            insert.setString(2, user.getNicename());
-            insert.setString(3, user.getPassword());
-            return insert.executeUpdate() > 0 ? 1 : 0;
-        }
+    public int addUser(Reader reader) throws ClassNotFoundException, SQLException {
+        return register(reader);
     }
 
     public int deleteUser(String id) throws SQLException, ClassNotFoundException {
-        conn = ConnDB.getConnection();
-        String sql = "delete from suser where id=?";
-        pstmt = conn.prepareStatement(sql);
-        pstmt.setString(1, id);
-
-        int i = 0;
-        i = pstmt.executeUpdate();
-        return i > 0 ? 1 : 0;
-    }
-
-    public int updateUser(User user) throws ClassNotFoundException, SQLException {
-        String sql = "update suser set name=?, nicename=?, password=? where id=?";
+        String sql = "delete from readers where id=?";
         try (Connection connection = ConnDB.getConnection();
-             PreparedStatement update = connection.prepareStatement(sql)) {
-            update.setString(1, user.getName());
-            update.setString(2, user.getNicename());
-            update.setString(3, user.getPassword());
-            update.setString(4, user.getId());
-            return update.executeUpdate() > 0 ? 1 : 0;
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, Long.parseLong(id));
+            return statement.executeUpdate() > 0 ? 1 : 0;
         }
     }
 
-    public List<User> selectUser() throws ClassNotFoundException, SQLException {
-        List<User> users = new ArrayList<>();
-        conn = ConnDB.getConnection();
-        String sql = "select * from suser";
-        Statement stmt = conn.createStatement();
-        rs = stmt.executeQuery(sql);
-
-        while (rs.next()) {
-            User user = new User();
-            user.setId(rs.getString("id"));
-            user.setName(rs.getString("name"));
-            user.setNicename(rs.getString("nicename"));
-            user.setPassword(rs.getString("password"));
-            users.add(user);
+    public int updateUser(Reader reader) throws ClassNotFoundException, SQLException {
+        String sql = "update readers set username=?, password=?, nickname=?, real_name=?, phone=?, email=? where id=?";
+        try (Connection connection = ConnDB.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            bindReader(statement, reader);
+            statement.setLong(7, reader.getId());
+            return statement.executeUpdate() > 0 ? 1 : 0;
         }
-        return users;
+    }
+
+    public List<Reader> selectUser() throws ClassNotFoundException, SQLException {
+        List<Reader> readers = new ArrayList<>();
+        String sql = "select id, username, password, nickname, real_name, phone, email, created_at, updated_at "
+                + "from readers order by id";
+        try (Connection connection = ConnDB.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet result = statement.executeQuery()) {
+            while (result.next()) {
+                Reader reader = new Reader();
+                reader.setId(result.getLong("id"));
+                reader.setUsername(result.getString("username"));
+                reader.setPassword(result.getString("password"));
+                reader.setNickname(result.getString("nickname"));
+                reader.setRealName(result.getString("real_name"));
+                reader.setPhone(result.getString("phone"));
+                reader.setEmail(result.getString("email"));
+                Timestamp createdAt = result.getTimestamp("created_at");
+                reader.setCreatedAt(createdAt == null ? null : createdAt.toLocalDateTime());
+                Timestamp updatedAt = result.getTimestamp("updated_at");
+                reader.setUpdatedAt(updatedAt == null ? null : updatedAt.toLocalDateTime());
+                readers.add(reader);
+            }
+        }
+        return readers;
+    }
+
+    private void bindReader(PreparedStatement statement, Reader reader) throws SQLException {
+        statement.setString(1, reader.getUsername());
+        statement.setString(2, reader.getPassword());
+        statement.setString(3, reader.getNickname());
+        statement.setString(4, reader.getRealName());
+        statement.setString(5, reader.getPhone());
+        statement.setString(6, reader.getEmail());
     }
 }
