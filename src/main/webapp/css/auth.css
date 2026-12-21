@@ -1,0 +1,101 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    color: #161616;
+    background: #f0f2f5;
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+}
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+}
+.auth-panel { width: 425px; max-width: 100%; }
+.auth-logo {
+    display: block;
+    width: 350px;
+    max-width: 90%;
+    height: auto;
+    margin: 0 auto 8px;
+}
+.auth-title {
+    margin: 0 0 30px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.35;
+}
+.auth-form .field { margin-bottom: 30px; }
+.field-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 24px;
+}
+.field-label::before { content: "*"; color: #ff4d4f; margin-right: 5px; }
+.input-wrap { position: relative; }
+.auth-form .layui-input {
+    height: 40px;
+    padding: 0 40px;
+    border: 1px solid #d4d4d4;
+    border-radius: 7px;
+    background: #fafafa;
+    color: #161616;
+    font-size: 16px;
+}
+.auth-form .layui-input:focus { border-color: #1677ff; }
+.field-icon, .visibility svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.field-icon {
+    position: absolute;
+    left: 14px;
+    top: 11px;
+    pointer-events: none;
+}
+.visibility {
+    position: absolute;
+    right: 8px;
+    top: 4px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+}
+.visibility .slash { display: block; }
+.visibility[aria-pressed="true"] .slash { display: none; }
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 16px;
+}
+.actions .layui-btn {
+    height: 40px;
+    line-height: 38px;
+    padding: 0 18px;
+    margin: 0;
+    border: 1px solid #1677ff;
+    border-radius: 7px;
+    background: #1677ff;
+}
+.actions .layui-btn:disabled {
+    border-color: #d4d4d4;
+    background: #e7e8ea;
+    color: #a4a9ae;
+    cursor: not-allowed;
+}
+.actions a { color: #1677ff; }
