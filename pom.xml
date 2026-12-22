@@ -33,6 +33,18 @@
       <scope>provided</scope>
     </dependency>
 
+    <!-- JSTL API 与实现：适配 Tomcat 10.1 / Jakarta EE 10 -->
+    <dependency>
+      <groupId>jakarta.servlet.jsp.jstl</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+      <version>3.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.glassfish.web</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+      <version>3.0.1</version>
+    </dependency>
+
     <!-- MySQL Connector/J -->
     <dependency>
       <groupId>com.mysql</groupId>
@@ -43,5 +55,17 @@
 
   <build>
     <finalName>JSP-project01</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <source>17</source>
+          <target>17</target>
+          <encoding>UTF-8</encoding>
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
 </project>

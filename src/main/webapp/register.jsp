@@ -1,13 +1,28 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" isELIgnored="false" %>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>用户注册</title>
+    <title>用户注册 - 图书信息借阅管理系统</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/layui/css/layui.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/auth.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/login.css">
+    <style>
+        .auth-error {
+            margin-bottom: 18px;
+            padding: 10px 14px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 77, 79, .45);
+            background: rgba(255, 77, 79, .14);
+            color: #ffb3b3;
+            font-size: 13px;
+        }
+        .field-label.optional::before {
+            content: none;
+        }
+    </style>
 </head>
 <body>
 <main class="login-layout">
@@ -18,6 +33,9 @@
         <section class="auth-panel" aria-labelledby="register-title">
             <img class="auth-logo" src="${pageContext.request.contextPath}/images/1_logo_horizontal.png" alt="图书信息管理系统">
             <h1 class="auth-title" id="register-title">用户注册</h1>
+            <c:if test="${not empty error}">
+                <div class="auth-error" role="alert"><c:out value="${error}"/></div>
+            </c:if>
             <form class="layui-form auth-form" action="${pageContext.request.contextPath}/register" method="post">
                 <div class="field">
                     <label class="field-label" for="username">用户名</label>
@@ -57,21 +75,21 @@
                     </div>
                 </div>
                 <div class="field">
-                    <label class="field-label" for="realName">真实姓名（选填）</label>
+                    <label class="field-label optional" for="realName">真实姓名（选填）</label>
                     <div class="input-wrap">
-                        <input class="layui-input" id="realName" name="realName" type="text" autocomplete="name">
+                        <input class="layui-input" id="realName" name="realName" type="text" autocomplete="name" style="padding-left:14px;">
                     </div>
                 </div>
                 <div class="field">
-                    <label class="field-label" for="phone">联系电话（选填）</label>
+                    <label class="field-label optional" for="phone">联系电话（选填）</label>
                     <div class="input-wrap">
-                        <input class="layui-input" id="phone" name="phone" type="tel" autocomplete="tel">
+                        <input class="layui-input" id="phone" name="phone" type="tel" autocomplete="tel" style="padding-left:14px;">
                     </div>
                 </div>
                 <div class="field">
-                    <label class="field-label" for="email">电子邮箱（选填）</label>
+                    <label class="field-label optional" for="email">电子邮箱（选填）</label>
                     <div class="input-wrap">
-                        <input class="layui-input" id="email" name="email" type="email" autocomplete="email">
+                        <input class="layui-input" id="email" name="email" type="email" autocomplete="email" style="padding-left:14px;">
                     </div>
                 </div>
                 <div class="actions">

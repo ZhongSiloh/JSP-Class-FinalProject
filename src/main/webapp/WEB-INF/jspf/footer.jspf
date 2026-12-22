@@ -1,0 +1,25 @@
+<%@ page pageEncoding="UTF-8" %>
+        </main>
+    </div>
+    <div class="layui-footer">
+        图书信息借阅管理系统
+        <span style="float:right">MVC + JSP + JSTL + Layui + ECharts</span>
+    </div>
+</div>
+<script src="${pageContext.request.contextPath}/resources/layui/layui.js"></script>
+<script>
+    layui.use(['element', 'util'], function () {
+        var element = layui.element;
+        var util = layui.util;
+        util.event('lay-header-event', {
+            menuLeft: function () {
+                var side = document.querySelector('.layui-side');
+                var body = document.querySelector('.layui-body');
+                var hidden = side.style.display === 'none';
+                side.style.display = hidden ? '' : 'none';
+                body.style.left = hidden ? '' : '0';
+            }
+        });
+        element.render('nav');
+    });
+</script>

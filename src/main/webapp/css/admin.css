@@ -1,0 +1,570 @@
+:root {
+    --page-bg: #f4f6fa;
+    --brand: #3768d8;
+    --brand-hover: #2c57bd;
+    --text-main: #263248;
+    --text-muted: #8a94a6;
+    --border-soft: #e8ebf1;
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.layui-layout-admin .layui-header {
+    background: #fff;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.layui-layout-admin .layui-logo {
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.layui-layout-admin .layui-logo a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.layui-layout-admin .layui-side {
+    top: 60px;
+    background: #202b3d !important;
+}
+
+.layui-layout-admin .layui-body {
+    bottom: 42px;
+}
+
+.layui-layout-admin .layui-footer {
+    background: #fff;
+    border-top: 1px solid var(--border-soft);
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.layui-layout-left, .layui-layout-right {
+    background: transparent;
+}
+
+.layui-layout-admin .layui-header .layui-nav .layui-nav-item a {
+    color: #536078;
+}
+
+.layui-layout-admin .layui-header .layui-nav .layui-nav-item a:hover,
+.layui-layout-admin .layui-header .layui-nav .layui-this > a {
+    color: var(--brand);
+}
+
+.layui-layout-admin .layui-header .layui-nav .layui-this:after,
+.layui-layout-admin .layui-header .layui-nav-bar {
+    background-color: var(--brand);
+}
+
+.brand-mark {
+    display: inline-flex;
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: var(--brand);
+    color: #fff;
+    vertical-align: middle;
+}
+
+.side-brand {
+    padding: 18px 20px 10px;
+    color: #aeb9ce;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.layui-side .layui-nav {
+    background: transparent;
+}
+
+.layui-side .layui-nav .layui-nav-item a {
+    color: #c4cede;
+}
+
+.layui-side .layui-nav .layui-nav-item a:hover {
+    background: #2b3850;
+    color: #fff;
+}
+
+.layui-side .layui-nav .layui-this,
+.layui-side .layui-nav .layui-this > a {
+    background: #30466d !important;
+    color: #fff !important;
+}
+
+.layui-side .layui-nav .layui-this:after {
+    background: var(--brand);
+}
+
+.user-avatar {
+    display: inline-flex;
+    width: 29px;
+    height: 29px;
+    margin-right: 8px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e8efff;
+    color: var(--brand);
+}
+
+.page-wrap {
+    padding: 24px;
+}
+
+.page-heading {
+    display: flex;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.page-heading h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.page-heading p, .muted {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.btn-brand {
+    background-color: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+}
+
+.btn-brand:hover {
+    background-color: var(--brand-hover);
+    color: #fff;
+}
+
+.stat-card, .content-card {
+    border: 1px solid #edf0f5;
+    border-radius: 9px;
+    box-shadow: 0 3px 14px rgba(34, 52, 83, .035);
+}
+
+.stat-card .layui-card-body {
+    display: flex;
+    min-height: 105px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.stat-value {
+    margin-top: 8px;
+    color: var(--text-main);
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.stat-sub {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.stat-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #edf2ff;
+    color: var(--brand);
+    font-size: 22px;
+}
+
+.content-card .layui-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    min-height: 52px;
+    padding: 14px 20px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.content-card .layui-card-body {
+    padding: 20px;
+}
+
+.chart-box {
+    width: 100%;
+    height: 310px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.toolbar form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.toolbar .layui-input-inline {
+    margin: 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.layui-table {
+    min-width: 760px;
+    margin: 0;
+}
+
+.layui-table th {
+    background: #f7f8fb;
+    color: #536078;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.layui-table td {
+    vertical-align: middle;
+}
+
+.empty-cell {
+    padding: 42px 10px !important;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.status-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.status-borrowed {
+    background: #fff4df;
+    color: #b7791f;
+}
+
+.status-returned {
+    background: #e6f7ee;
+    color: #1e8e5a;
+}
+
+.copy-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    background: #edf2ff;
+    color: var(--brand);
+    font-weight: 600;
+}
+
+.copy-badge.zero {
+    background: #fdecec;
+    color: #c53030;
+}
+
+.op-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.op-group form {
+    display: inline;
+    margin: 0;
+}
+
+.pager-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.flash-banner {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flash-success {
+    background: #edf9f2;
+    border: 1px solid #b7e4c7;
+    color: #1b6e42;
+}
+
+.flash-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+.flash-info {
+    background: #f0f4ff;
+    border: 1px solid #c7d6ff;
+    color: #3652a8;
+}
+
+.modal-form {
+    padding: 20px 24px 8px;
+}
+
+.modal-form .layui-form-label {
+    width: 96px;
+    padding: 9px 12px 9px 0;
+}
+
+.modal-form .layui-input-block {
+    margin-left: 108px;
+}
+
+.modal-form .form-hint {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.quick-link {
+    display: inline-block;
+    color: var(--brand);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.quick-link:hover {
+    text-decoration: underline;
+}
+
+.scope-tabs {
+    display: inline-flex;
+    border: 1px solid #d9dfe9;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.scope-tabs a {
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #536078;
+    background: #fff;
+    text-decoration: none;
+}
+
+.scope-tabs a.active {
+    background: var(--brand);
+    color: #fff;
+}
+
+/* 借阅购物车弹窗样式 */
+.borrow-modal-body {
+    padding: 16px 20px;
+}
+
+.borrow-modal-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.cart-panel {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid #dce3f0;
+    border-radius: 8px;
+    background: #f8faff;
+}
+
+.cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.cart-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 28px;
+}
+
+.cart-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #cfd9ee;
+    font-size: 12px;
+    color: var(--text-main);
+}
+
+.cart-tag button {
+    border: 0;
+    background: transparent;
+    color: #8a94a6;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.cart-tag button:hover {
+    color: #d9534f;
+}
+
+@media (max-width: 767px) {
+    .layui-layout-admin .layui-body {
+        left: 0;
+    }
+    .page-wrap {
+        padding: 16px 12px;
+    }
+    .layui-layout-admin .layui-logo {
+        width: auto;
+        padding: 0 12px;
+        font-size: 14px;
+    }
+    .layui-layout-left {
+        left: 145px;
+    }
+}
+
+/* ========== 首页：项目简介与四大模块大图网格 ========== */
+.portal-hero {
+    max-width: 780px;
+    margin: 12px auto 36px;
+    text-align: center;
+}
+
+.portal-logo {
+    height: 110px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    margin-bottom: 14px;
+}
+
+.portal-intro {
+    margin: 0 auto;
+    color: #536078;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto 24px;
+}
+
+.portal-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: opacity .22s ease;
+}
+
+.portal-card-media {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e9edf4;
+    margin-bottom: 14px;
+}
+
+.portal-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .35s ease;
+}
+
+.portal-card-title {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1f2430;
+    transition: color .22s ease;
+}
+
+.portal-card-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #6b7280;
+}
+
+.portal-card:hover .portal-card-media img {
+    transform: scale(1.03);
+}
+
+.portal-card:hover .portal-card-title {
+    color: var(--brand);
+}
+
+@media (max-width: 1199px) {
+    .portal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 639px) {
+    .portal-grid {
+        grid-template-columns: 1fr;
+    }
+    .portal-logo {
+        height: 82px;
+    }
+}

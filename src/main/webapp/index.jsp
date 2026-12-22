@@ -1,13 +1,25 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" isELIgnored="false" %>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>用户登录</title>
+    <title>用户登录 - 图书信息借阅管理系统</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/layui/css/layui.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/auth.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/login.css">
+    <style>
+        .auth-error {
+            margin-bottom: 18px;
+            padding: 10px 14px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 77, 79, .45);
+            background: rgba(255, 77, 79, .14);
+            color: #ffb3b3;
+            font-size: 13px;
+        }
+    </style>
 </head>
 <body>
 <main class="login-layout">
@@ -18,6 +30,9 @@
         <section class="auth-panel" aria-labelledby="auth-title">
             <img class="auth-logo" src="${pageContext.request.contextPath}/images/1_logo_horizontal.png" alt="图书信息管理系统">
             <h1 class="auth-title" id="auth-title">用户登录</h1>
+            <c:if test="${not empty error}">
+                <div class="auth-error" role="alert"><c:out value="${error}"/></div>
+            </c:if>
             <form class="layui-form auth-form" action="${pageContext.request.contextPath}/login" method="post">
                 <div class="field">
                     <label class="field-label" for="username">用户名</label>
@@ -26,7 +41,8 @@
                             <circle cx="12" cy="8" r="4"></circle>
                             <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
                         </svg>
-                        <input class="layui-input" id="username" name="username" type="text" autocomplete="username" required>
+                        <input class="layui-input" id="username" name="username" type="text"
+                               value="<c:out value='${username}'/>" autocomplete="username" required>
                     </div>
                 </div>
                 <div class="field">
